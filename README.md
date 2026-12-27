@@ -15,9 +15,6 @@ com.kbo.artworks.api
 │   ├── ArtworkUploadController.java
 │   └── HealthController.java
 ├── dto/
-│   ├── Artwork.java
-│   └── ArtworkCategory.java
-├── dto/
 │   ├── ArtworkCategory.java
 │   ├── ArtworkRequest.java
 │   ├── ArtworkResponse.java
@@ -26,7 +23,6 @@ com.kbo.artworks.api
 ├── entity/
 │   └── Gallery.java
 ├── exception/
-│   └── .java
 ├── mapper/
 │   └── ArtworkMapper.java
 ├── repository/
