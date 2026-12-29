@@ -4,59 +4,36 @@
 Architecture 3-tiers découpée en deux modules principaux (Client/Serveur) :
 
 -> Backend (API REST Java 17 / Spring Boot / PostgreSQL)
+
 com.kbo.artworks.api
 ├── ArtWorksApplication.java
-├── config/
-│   ├── CloudinaryConfig.java
-│   ├── CorsConfig.java
-│   └── WebConfig.java	
-├── controller/
-│   ├── ArtworkController.java
-│   ├── ArtworkUploadController.java
-│   └── HealthController.java
-├── dto/
-│   ├── ArtworkCategory.java
-│   ├── ArtworkRequest.java
-│   ├── ArtworkResponse.java
-│   ├── StoredMedia.java
-│   └── UploadResponse.java
-├── entity/
-│   └── Gallery.java
-├── exception/
-├── mapper/
-│   └── ArtworkMapper.java
-├── repository/
-│   └── ArtworkRepository.java
-└── service/
-    ├── ArtworkService.java
-    ├── CloudinaryStorageService.java
-    ├── LocalStorageService.java
-    └── StorageService.java
+├── config/ CloudinaryConfig.java, CorsConfig.java, WebConfig.java	
+├── controller/ ArtworkController.java, ArtworkUploadController.java, HealthController.java
+├── dto/ ArtworkCategory.java, ArtworkRequest.java, ArtworkResponse.java, StoredMedia.java, UploadResponse.java
+├── entity/ Gallery.java
+├── exception/ ArtWorkException.java, GlobalExceptionHandler.java
+├── mapper/ ArtworkMapper.java
+├── repository/ ArtworkRepository.java
+└── service/ ArtworkService.java, CloudinaryStorageService.java, LocalStorageService.java, StorageService.java
 
 -> Frontend (Application React Vite / Material UI)
-src/
-├── components/
-│   ├── shared/
-│   ├── ArtworkCreateForm.tsx
-│   ├── ArtworkDetailPage.tsx
-│   ├── GalleryActionBar.tsx
-│   ├── GalleryPage.tsx
-│   ├── HomePage.tsx
-│   ├── HorizontalArtworkStrip.tsx
-│   └── LightboxChrome.tsx
-├── hooks/
-│   ├── useBackendHealth.ts
-│   └── useCyclingGalleryBackdrop.ts
-├── services/
-│   └── apiService.tsx
-├── utils/
-│   ├── artworkHelpers.ts
-│   ├── galleryGrouping.ts
-│   └── media.ts
-├── App.tsx
-├── main.tsx
-└── vite-env.d.ts
 
+src/
+├── api/ ApiClientError.ts (+ .test.ts), parseApiError.ts (+ .test.ts)
+├── components/ FeedbackSnackbar/ FeedbackSnackbar.tsx + .test.tsx
+│ └── layout/ Footer.tsx, GalleryLayout.tsx, Header.tsx
+├── features/
+│ └── artworks/
+│    ├── components/ ArtworkCreateForm.tsx, GalleryActionBar.tsx, HorizontalArtworkStrip.tsx, LightboxChrome.tsx
+│    ├── hooks/ useCyclingGalleryBackdrop.ts
+│    ├── pages/ GalleryPage.tsx (+ .test.tsx), ArtworkDetailPage.tsx (+ .test.tsx)
+│    └── utils/ artworkHelpers.ts, galleryGrouping.ts
+├── hooks/ useBackendHealth.ts
+├── lib/ media.ts, apiError.ts # à fusionner/déprécier si doublon avec api/parseApiError.ts <<<
+├── pages/ HomePage.tsx, MaintenancePage.tsx
+├── services/ apiService.ts
+└── test/ setup.ts
+  
 ```
 ## `Prérequis`
 
