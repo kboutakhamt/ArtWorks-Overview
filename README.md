@@ -111,7 +111,6 @@ Bases de données
 
 Frontend
 - React 19
-- Lucide-react 1.54
 - Material UI 9.5
 
 ```
